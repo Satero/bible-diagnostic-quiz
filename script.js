@@ -11,30 +11,41 @@
   const QUIZ_TYPES = {
     whole: {
       label: "Whole Bible",
+      subtitle: "Overall Bible knowledge — themes, books, and famous verses across the full 66-book canon.",
       questions: QUESTIONS,
       storageKey: "bibleQuizLastResult_whole",
       breakdownLabel: "By Category",
     },
     samuel1: {
       label: "1 Samuel",
+      subtitle: "The narrative arc of 1 Samuel, from Samuel's birth to Saul's death.",
       questions: QUESTIONS_1SAMUEL,
       storageKey: "bibleQuizLastResult_1samuel",
       breakdownLabel: "By Section",
     },
     samuel2: {
       label: "2 Samuel",
+      subtitle: "The narrative arc of 2 Samuel, from David's rise to the throne through his later reign.",
       questions: QUESTIONS_2SAMUEL,
       storageKey: "bibleQuizLastResult_2samuel",
       breakdownLabel: "By Section",
     },
     matthew: {
       label: "Matthew",
+      subtitle: "Content recall across the Gospel of Matthew — people, events, and teachings in story order.",
       questions: QUESTIONS_MATTHEW,
       storageKey: "bibleQuizLastResult_matthew",
       breakdownLabel: "By Section",
     },
+    matthew2: {
+      label: "Matthew Quiz 2",
+      subtitle: "Chapter-location recall for Matthew — in which chapter is it found?",
+      questions: QUESTIONS_MATTHEW2,
+      storageKey: "bibleQuizLastResult_matthew2",
+      breakdownLabel: "By Section",
+    },
   };
-  const QUIZ_TYPE_ORDER = ["whole", "samuel1", "samuel2", "matthew"];
+  const QUIZ_TYPE_ORDER = ["whole", "samuel1", "samuel2", "matthew", "matthew2"];
 
   const app = document.getElementById("app");
 
@@ -184,11 +195,19 @@
 
   function renderStart() {
     const last = loadLastResult(state.quizType);
-    const quizTypeOptions = QUIZ_TYPE_ORDER.map(
-      (key) =>
-        `<div class="quiz-type-option${key === state.quizType ? " selected" : ""}" data-quiz-type="${key}">${QUIZ_TYPES[key].label}</div>`
-    ).join("");
-    const lengthOptions = LENGTHS.map(
+    const quizTypeOptions = QUIZ_TYPE_ORDER.map((key) => {
+      const qt = QUIZ_TYPES[key];
+      return `<div class="quiz-type-option${key === state.quizType ? " selected" : ""}" data-quiz-type="${key}">
+        <span class="quiz-type-label">${qt.label}</span>
+        <span class="quiz-type-subtitle">${qt.subtitle}</span>
+      </div>`;
+    }).join("");
+    // Length options are capped to the active quiz's bank size, so a
+    // shorter bank (e.g. Matthew Quiz 2's 50 questions) never offers a
+    // length it can't actually deliver.
+    const maxLen = QUIZ_TYPES[state.quizType].questions.length;
+    const availableLengths = LENGTHS.filter((len) => len <= maxLen);
+    const lengthOptions = availableLengths.map(
       (len) =>
         `<div class="length-option${len === state.selectedLength ? " selected" : ""}" data-length="${len}">${len}</div>`
     ).join("");
@@ -215,6 +234,13 @@
     app.querySelectorAll(".quiz-type-option").forEach((el) => {
       el.addEventListener("click", () => {
         state.quizType = el.dataset.quizType;
+        // If the previously-selected length doesn't fit this quiz's bank
+        // size, fall back to the largest length that still does.
+        const maxLen = QUIZ_TYPES[state.quizType].questions.length;
+        const available = LENGTHS.filter((len) => len <= maxLen);
+        if (!available.includes(state.selectedLength)) {
+          state.selectedLength = available.length ? available[available.length - 1] : maxLen;
+        }
         render();
       });
     });
@@ -242,12 +268,21 @@
         ? `<p class="accepted-note">Also accepted: ${q.accepted.join("; ")}</p>`
         : "";
 
+    // Present only where a chapter reference already exists on the
+    // question (esvChapter) — never invented, so it lets the user
+    // cross-reference the passage without implying a citation we
+    // didn't already stand behind.
+    const esvLinkHtml = q.esvChapter
+      ? `<a class="esv-link" href="https://www.esv.org/${q.esvChapter.replace(/ /g, "+")}/" target="_blank" rel="noopener noreferrer">Read ${q.esvChapter} on ESV.org ↗</a>`
+      : "";
+
     const revealHtml = state.revealed
       ? `
         <div class="reveal-box">
           <div class="reveal-label">Accepted answer</div>
           <div class="reveal-answer">${q.answer}</div>
           ${acceptedHtml}
+          ${esvLinkHtml}
         </div>
         <p class="grade-prompt">Did you get it right?</p>
         <div class="grade-actions">
