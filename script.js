@@ -44,8 +44,25 @@
       storageKey: "bibleQuizLastResult_matthew2",
       breakdownLabel: "By Section",
     },
+    galatians: {
+      label: "Galatians",
+      subtitle: "Comprehension of Paul's argument — why he wrote Galatians and what it teaches about faith, the law, and the Spirit.",
+      questions: QUESTIONS_GALATIANS,
+      storageKey: "bibleQuizLastResult_galatians",
+      breakdownLabel: "By Section",
+      lengths: [10, 20, 38],
+    },
   };
-  const QUIZ_TYPE_ORDER = ["whole", "samuel1", "samuel2", "matthew", "matthew2"];
+  const QUIZ_TYPE_ORDER = ["whole", "samuel1", "samuel2", "matthew", "matthew2", "galatians"];
+
+  // A quiz type may pin its own length options (`lengths`) — e.g. to offer
+  // its full non-standard bank size. Otherwise: the standard lengths that
+  // the bank is big enough to deliver.
+  function lengthsFor(quizType) {
+    const qt = QUIZ_TYPES[quizType];
+    if (qt.lengths) return qt.lengths;
+    return LENGTHS.filter((len) => len <= qt.questions.length);
+  }
 
   const app = document.getElementById("app");
 
@@ -202,12 +219,10 @@
         <span class="quiz-type-subtitle">${qt.subtitle}</span>
       </div>`;
     }).join("");
-    // Length options are capped to the active quiz's bank size, so a
+    // Length options never exceed the active quiz's bank size, so a
     // shorter bank (e.g. Matthew Quiz 2's 50 questions) never offers a
     // length it can't actually deliver.
-    const maxLen = QUIZ_TYPES[state.quizType].questions.length;
-    const availableLengths = LENGTHS.filter((len) => len <= maxLen);
-    const lengthOptions = availableLengths.map(
+    const lengthOptions = lengthsFor(state.quizType).map(
       (len) =>
         `<div class="length-option${len === state.selectedLength ? " selected" : ""}" data-length="${len}">${len}</div>`
     ).join("");
@@ -234,12 +249,13 @@
     app.querySelectorAll(".quiz-type-option").forEach((el) => {
       el.addEventListener("click", () => {
         state.quizType = el.dataset.quizType;
-        // If the previously-selected length doesn't fit this quiz's bank
-        // size, fall back to the largest length that still does.
-        const maxLen = QUIZ_TYPES[state.quizType].questions.length;
-        const available = LENGTHS.filter((len) => len <= maxLen);
+        // If the previously-selected length isn't offered for this quiz,
+        // fall back to the largest offered length at or below it (or the
+        // smallest offered one if none are).
+        const available = lengthsFor(state.quizType);
         if (!available.includes(state.selectedLength)) {
-          state.selectedLength = available.length ? available[available.length - 1] : maxLen;
+          const atOrBelow = available.filter((len) => len <= state.selectedLength);
+          state.selectedLength = atOrBelow.length ? atOrBelow[atOrBelow.length - 1] : available[0];
         }
         render();
       });
