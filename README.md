@@ -6,15 +6,16 @@ No backend, no build step, no dependencies. Just HTML, CSS, and vanilla JS.
 
 ## How it works
 
-- Six quiz banks to choose from, each its own file:
+- Seven quiz banks to choose from, each its own file:
   - `questions.js` &mdash; **Whole Bible**, 104 questions across 8 topical categories: Pentateuch, Historical Books, Wisdom & Poetry, Prophets, Gospels, Acts & Early Church, Epistles, and Revelation & Famous Verses.
   - `questions-1samuel.js` &mdash; **1 Samuel**, 100 questions across 7 sections following the book's narrative arc, from Samuel's birth to Saul's death.
   - `questions-2samuel.js` &mdash; **2 Samuel**, 100 questions across 6 sections following the book's narrative arc, from David's rise to the throne through his later reign.
   - `questions-matthew.js` &mdash; **Matthew**, 100 questions across 8 sections following the book's narrative arc, from the genealogy and birth through the resurrection and Great Commission.
   - `questions-matthew2.js` &mdash; **Matthew Quiz 2**, 50 questions across the same 8 sections, testing a different thing: not what happened, but which chapter it's found in.
   - `questions-galatians.js` &mdash; **Galatians**, 38 comprehension questions across 5 sections following Paul's argument: what he says, why, and how it connects (including Gal 2:20 and the fruit of the Spirit as verse recall).
+  - `questions-ezra.js` &mdash; **Ezra**, 38 questions across 6 sections following the book: the decree and return, the altar and foundation, opposition, completion of the temple, Ezra's journey, and the mixed-marriage crisis. A mix of story recall and "why" questions, including Ezra 7:10 word-for-word and naming the three Persian kings of Ezra 6:14.
 - The homepage shows a one-line description under each quiz so you know what it tests before picking one.
-- When you start a quiz, questions are sampled **proportionally across all categories/sections** in that bank (not purely at random), so even a 10-question quiz gives a meaningful breakdown rather than random luck. The length picker (10/20/30/50/100) only offers lengths the selected bank can actually deliver &mdash; a 50-question bank like Matthew Quiz 2 won't offer "100." A quiz can also pin its own options: Galatians (38 questions) offers 10/20/38, with 38 being the full bank.
+- When you start a quiz, questions are sampled **proportionally across all categories/sections** in that bank (not purely at random), so even a 10-question quiz gives a meaningful breakdown rather than random luck. The length picker (10/20/30/50/100) only offers lengths the selected bank can actually deliver &mdash; a 50-question bank like Matthew Quiz 2 won't offer "100." A quiz can also pin its own options: Galatians and Ezra (38 questions each) offer 10/20/38, with 38 being the full bank.
 - **Grading is self-graded, like a flashcard.** You type your answer, click "Check Answer" to reveal the accepted answer (plus any accepted alternate phrasings), and then mark yourself right or wrong. This avoids the problem of a computer trying to auto-parse every valid way to phrase something like "1 Kings and 2 Kings" &mdash; you're the judge.
 - Each quiz remembers its own last result independently in your browser's `localStorage`, so retaking one doesn't overwrite another's. This is per-device/per-browser only &mdash; there are no accounts and nothing is synced anywhere.
 - Verse-citation questions quote the ESV translation (see the attribution notice in the app footer, required by Crossway's permissions policy). Where a question already has a chapter reference, the reveal screen also shows a "Read [Book Chapter] on ESV.org" link so you can cross-reference the passage yourself.

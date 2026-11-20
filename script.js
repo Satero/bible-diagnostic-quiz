@@ -52,8 +52,16 @@
       breakdownLabel: "By Section",
       lengths: [10, 20, 38],
     },
+    ezra: {
+      label: "Ezra",
+      subtitle: "The return from exile, rebuilding the temple, and Ezra's reforms — story recall plus the why behind it.",
+      questions: QUESTIONS_EZRA,
+      storageKey: "bibleQuizLastResult_ezra",
+      breakdownLabel: "By Section",
+      lengths: [10, 20, 38],
+    },
   };
-  const QUIZ_TYPE_ORDER = ["whole", "samuel1", "samuel2", "matthew", "matthew2", "galatians"];
+  const QUIZ_TYPE_ORDER = ["whole", "samuel1", "samuel2", "matthew", "matthew2", "galatians", "ezra"];
 
   // A quiz type may pin its own length options (`lengths`) — e.g. to offer
   // its full non-standard bank size. Otherwise: the standard lengths that
