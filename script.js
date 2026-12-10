@@ -60,8 +60,16 @@
       breakdownLabel: "By Section",
       lengths: [10, 20, 38],
     },
+    colossians: {
+      label: "Colossians",
+      subtitle: "Comprehension of Paul's letter: the supremacy of Christ, fullness in him, and the new life that follows.",
+      questions: QUESTIONS_COLOSSIANS,
+      storageKey: "bibleQuizLastResult_colossians",
+      breakdownLabel: "By Section",
+      lengths: [10, 20, 25],
+    },
   };
-  const QUIZ_TYPE_ORDER = ["whole", "samuel1", "samuel2", "matthew", "matthew2", "galatians", "ezra"];
+  const QUIZ_TYPE_ORDER = ["whole", "samuel1", "samuel2", "matthew", "matthew2", "galatians", "ezra", "colossians"];
 
   // A quiz type may pin its own length options (`lengths`) — e.g. to offer
   // its full non-standard bank size. Otherwise: the standard lengths that
