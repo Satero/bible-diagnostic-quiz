@@ -68,8 +68,16 @@
       breakdownLabel: "By Section",
       lengths: [10, 20, 25],
     },
+    philemon: {
+      label: "Philemon",
+      subtitle: "Paul's appeal for Onesimus: what he asks and why, plus the names in the letter.",
+      questions: QUESTIONS_PHILEMON,
+      storageKey: "bibleQuizLastResult_philemon",
+      breakdownLabel: "By Section",
+      lengths: [10, 14],
+    },
   };
-  const QUIZ_TYPE_ORDER = ["whole", "samuel1", "samuel2", "matthew", "matthew2", "galatians", "ezra", "colossians"];
+  const QUIZ_TYPE_ORDER = ["whole", "samuel1", "samuel2", "matthew", "matthew2", "galatians", "ezra", "colossians", "philemon"];
 
   // A quiz type may pin its own length options (`lengths`) — e.g. to offer
   // its full non-standard bank size. Otherwise: the standard lengths that
